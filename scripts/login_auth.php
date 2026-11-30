@@ -9,8 +9,10 @@ require('../configs/db.php');
 $accNo = $_POST['accountNumber'];
 $password = $_POST['password'];
 
-$sql = "SELECT * FROM credentials WHERE AccNo = '$accNo'";
-$result = mysqli_query($conn, $sql);
+$stmt = mysqli_prepare($conn, "SELECT * FROM credentials WHERE AccNo = ?");
+mysqli_stmt_bind_param($stmt, "s", $accNo);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 
 // Check if the account number exists in the database
 if (!$result) {
